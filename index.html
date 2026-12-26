@@ -183,7 +183,7 @@ sections.forEach((s,index)=>{
 function searchAll(){
  const q=search.value.trim().toLocaleLowerCase('ru');results.innerHTML='';
  if(!q){results.classList.remove('show');return}
- const numeric=/^\\d+$/.test(q);
+ const numeric=/^\d+$/.test(q);
  const matchedSections=sections.map(s=>{
   const sectionMatch=numeric?(String(s.num)===String(Number(q))||String(s.num).padStart(2,'0')===q):[s.title,s.desc].join(' ').toLocaleLowerCase('ru').includes(q);
   const itemMatches=[];
