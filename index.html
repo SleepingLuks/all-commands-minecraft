@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18251b">
+<title>Minecraft Commands — справочник команд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101712;--panel:#19251d;--panel2:#202e24;--line:#344638;--green:#7ed957;--lime:#b6f28a;--text:#edf5e9;--muted:#a6b5a3;--gold:#f1c66d;--shadow:0 12px 32px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#36543a 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:linear-gradient(45deg,#fff 25%,transparent 25%),linear-gradient(-45deg,#fff 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#fff 75%),linear-gradient(-45deg,transparent 75%,#fff 75%);background-size:8px 8px;background-position:0 0,0 4px,4px -4px,-4px 0;z-index:-1}
+header{position:sticky;top:0;z-index:10;background:#111a14eF;backdrop-filter:blur(14px);border-bottom:1px solid #344638}
+.top{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.grass{width:34px;height:34px;border:3px solid #263c28;background:linear-gradient(#70c94d 0 35%,#805c3d 35%);box-shadow:inset -5px -5px #0002,3px 3px #0005;image-rendering:pixelated}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:3px}.version{font-size:10px;color:#9bb29a;border:1px solid var(--line);padding:7px 9px;border-radius:6px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:48px 22px 80px}.hero{text-align:center;padding:30px 0 34px}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-family:"Press Start 2P",monospace;font-size:clamp(19px,4vw,34px);line-height:1.65;margin:18px 0 12px;text-shadow:4px 4px #29442c}.hero p{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.7;font-size:14px}
+.search-wrap{max-width:720px;margin:28px auto 0;position:relative}.search-wrap input{width:100%;padding:17px 48px 17px 18px;border:1px solid #48634a;border-radius:10px;background:#17231b;color:white;font:600 14px Inter;outline:none;box-shadow:var(--shadow)}.search-wrap input:focus{border-color:var(--green);box-shadow:0 0 0 3px #7ed95720}.search-icon{position:absolute;right:17px;top:15px;color:#a7c29e;font-size:20px}.hint{font-size:11px;color:#829481;margin-top:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.block{position:relative;text-align:left;min-height:112px;padding:16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#24372a,#19251d);color:var(--text);cursor:pointer;transition:.18s;overflow:hidden}.block:before{content:"";position:absolute;right:-13px;bottom:-22px;width:82px;height:82px;background:var(--tile,#477d3c);opacity:.25;transform:rotate(35deg);border:8px solid #ffffff12}.block:hover{transform:translateY(-3px);border-color:var(--green);background:linear-gradient(145deg,#2b4430,#1b2a20)}.block .num{font:10px "Press Start 2P";color:var(--lime)}.block strong{display:block;font-size:13px;margin:12px 0 5px;position:relative}.block small{color:var(--muted);font-size:10px;position:relative}
+.results{display:none;margin:20px 0;padding:16px;border:1px solid var(--line);background:#18251d;border-radius:10px}.results.show{display:block}.results h3{font-size:13px;margin:0 0 10px}.result-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #304033;cursor:pointer}.result-item span{font-size:12px}.result-item small{color:var(--muted)}
+.category{margin-top:44px;scroll-margin-top:90px}.category-title{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}.category-title .number{font:11px "Press Start 2P";color:var(--lime);background:#304c31;padding:10px;border-radius:6px}.category-title h2{font-size:19px;margin:0}.category-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.command{background:linear-gradient(145deg,#1d2b21,#17221b);border:1px solid var(--line);border-radius:9px;padding:15px;min-width:0}.command-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.command h3{font-size:13px;margin:0}.tag{font-size:9px;color:#b9dba9;background:#2b432d;padding:5px 7px;border-radius:4px;white-space:nowrap}.command p{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0}.code-row{display:flex;align-items:center;gap:8px;background:#0e1711;border:1px solid #2e4031;border-radius:6px;padding:9px}.code-row code{font:11px Consolas,monospace;color:#c7f3a9;overflow-wrap:anywhere;flex:1}.copy{border:1px solid #49664a;background:#263b29;color:#dff6d4;border-radius:5px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}.copy:hover{background:#38583b}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:30px;display:none}.note{margin-top:45px;padding:15px;border:1px dashed #52694f;border-radius:8px;color:var(--muted);font-size:11px;line-height:1.6}.note b{color:var(--lime)}
+footer{text-align:center;color:#718071;font-size:10px;padding:22px;border-top:1px solid #29382c}
+@media(max-width:850px){.blocks{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){main{padding:25px 14px 55px}.top{padding:12px 14px}.blocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.block{min-height:100px;padding:13px}.commands{grid-template-columns:1fr}.hero{padding:24px 0}.hero h1{font-size:18px}.version{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="grass"></div><div>MINECRAFT COMMANDS<small>СПРАВОЧНИК КОМАНД</small></div></div><div class="version">SITE v1.0 · MC STYLE</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">✦ ТВОЙ БЛОЧНЫЙ СПРАВОЧНИК ✦</div><h1>КОМАНДЫ<br>МАЙНКРАФТ</h1><p>Все нужные команды в одном месте. Выбирай раздел, ищи по номеру или названию и копируй команду одним нажатием.</p>
+<div class="search-wrap"><input id="search" type="search" placeholder="Поиск:  телепортация,  give,  блок 04..." autocomplete="off"><span class="search-icon">⌕</span><div class="hint">Можно искать по названию раздела, его номеру или команде.</div></div></section>
+<div id="results" class="results"></div>
+<div class="section-head"><h2>🧱 Выбери блок</h2><span id="count"></span></div>
+<nav class="blocks" id="blocks"></nav>
+<div id="catalog"></div>
+<div class="note"><b>Подсказка:</b> команды в справочнике приведены для Minecraft Java Edition. Для команд с параметрами замени значения в угловых скобках на нужные. Доступность зависит от прав оператора и версии игры.</div>
+</main>
+<footer>MINECRAFT COMMANDS · НЕОФИЦИАЛЬНЫЙ СПРАВОЧНИК · v1.0</footer>
+<script>
+const sections = [
+{n:"01",name:"Основные",desc:"Базовые команды и информация",tile:"#7a7a7a",items:[
+["Помощь","Показывает список доступных команд.","/help","База"],
+["Правила игры","Показывает текущие правила мира.","/gamerule","База"],
+["Список игроков","Показывает игроков на сервере.","/list","База"],
+["Сообщение","Отправляет личное сообщение игроку.","/msg <игрок> <текст>","Общение"],
+["Сказать","Отправляет сообщение от имени сервера.","/say <текст>","Общение"]]},
+{n:"02",name:"Игровой режим",desc:"Режимы игры и сложность",tile:"#5d8b48",items:[
+["Креатив","Переключает игрока в творческий режим.","/gamemode creative <игрок>","Режим"],
+["Выживание","Переключает игрока в режим выживания.","/gamemode survival <игрок>","Режим"],
+["Приключение","Переключает игрока в режим приключения.","/gamemode adventure <игрок>","Режим"],
+["Наблюдатель","Переключает игрока в режим наблюдателя.","/gamemode spectator <игрок>","Режим"],
+["Сложность","Устанавливает сложность мира.","/difficulty normal","Мир"]]},
+{n:"03",name:"Телепортация",desc:"Перемещение игроков и координаты",tile:"#6c55a5",items:[
+["Телепорт к игроку","Перемещает тебя к указанному игроку.","/tp <игрок> <цель>","Перемещение"],
+["Телепорт по координатам","Перемещает игрока на указанные координаты.","/tp <игрок> <x> <y> <z>","Перемещение"],
+["Точка появления","Устанавливает точку возрождения игрока.","/spawnpoint <игрок>","Мир"],
+["Мировая точка появления","Устанавливает точку появления мира.","/setworldspawn","Мир"]]},
+{n:"04",name:"Предметы и блоки",desc:"Выдача предметов и управление инвентарём",tile:"#9b8149",items:[
+["Выдать предмет","Выдаёт игроку указанный предмет.","/give <игрок> <предмет> <количество>","Предметы"],
+["Очистить инвентарь","Удаляет предметы из инвентаря игрока.","/clear <игрок>","Инвентарь"],
+["Заменить блоки","Заменяет блоки в выбранной области.","/fill <x1> <y1> <z1> <x2> <y2> <z2> <блок>","Строительство"],
+["Поставить блок","Изменяет блок по указанным координатам.","/setblock <x> <y> <z> <блок>","Строительство"]]},
+{n:"05",name:"Время и погода",desc:"Управление временем суток и погодой",tile:"#54869a",items:[
+["День","Устанавливает дневное время.","/time set day","Время"],
+["Ночь","Устанавливает ночное время.","/time set night","Время"],
+["Ясно","Делает погоду ясной.","/weather clear","Погода"],
+["Дождь","Включает дождь.","/weather rain","Погода"],
+["Гроза","Включает грозу.","/weather thunder","Погода"]]},
+{n:"06",name:"Эффекты и опыт",desc:"Эффекты зелий, уровни и опыт",tile:"#8b5c9c",items:[
+["Выдать эффект","Накладывает эффект на игрока.","/effect give <игрок> <эффект> <секунды> <уровень>","Эффекты"],
+["Убрать эффекты","Снимает все эффекты с игрока.","/effect clear <игрок>","Эффекты"],
+["Выдать опыт","Добавляет игроку очки опыта.","/xp add <игрок> <количество> points","Опыт"],
+["Установить уровень","Устанавливает уровень опыта игрока.","/xp set <игрок> <уровень> levels","Опыт"]]},
+{n:"07",name:"Мир и существа",desc:"Сущности, границы и управление миром",tile:"#65824b",items:[
+["Призвать существо","Создаёт выбранную сущность.","/summon <сущность>","Существа"],
+["Убить сущности","Удаляет выбранные сущности.","/kill @e[type=<сущность>]","Существа"],
+["Граница мира","Устанавливает размер границы мира.","/worldborder set <размер>","Мир"],
+["Сохранить инвентарь","Включает сохранение инвентаря после смерти.","/gamerule keepInventory true","Правила"]]},
+{n:"08",name:"Администрирование",desc:"Команды оператора и сервера",tile:"#9b5146",items:[
+["Выдать оператора","Выдаёт игроку права оператора на сервере.","/op <игрок>","Сервер"],
+["Забрать оператора","Убирает права оператора у игрока.","/deop <игрок>","Сервер"],
+["Кик игрока","Удаляет игрока с сервера.","/kick <игрок> <причина>","Сервер"],
+["Забанить игрока","Блокирует игроку доступ к серверу.","/ban <игрок> <причина>","Сервер"],
+["Снять бан","Снимает блокировку игрока.","/pardon <игрок>","Сервер"]]}
+];
+const blocks=document.getElementById('blocks'),catalog=document.getElementById('catalog'),search=document.getElementById('search'),results=document.getElementById('results');
+document.getElementById('count').textContent=sections.length+' разделов';
+sections.forEach(s=>{
+ const b=document.createElement('button');b.className='block';b.style.setProperty('--tile',s.tile);b.innerHTML='<span class="num">БЛОК '+s.n+'</span><strong>'+s.name+'</strong><small>'+s.items.length+' команд · '+s.desc+'</small>';b.onclick=()=>document.getElementById('section-'+s.n).scrollIntoView({behavior:'smooth'});blocks.appendChild(b);
+ const sec=document.createElement('section');sec.className='category';sec.id='section-'+s.n;sec.innerHTML='<div class="category-title"><span class="number">'+s.n+'</span><div><h2>'+s.name+'</h2><p>'+s.desc+'</p></div></div><div class="commands"></div>';const grid=sec.querySelector('.commands');
+ s.items.forEach((it,i)=>{const c=document.createElement('article');c.className='command';c.dataset.search=(s.n+' '+s.name+' '+it.join(' ')).toLowerCase();c.innerHTML='<div class="command-top"><h3>'+it[0]+'</h3><span class="tag">'+it[3]+'</span></div><p>'+it[1]+'</p><div class="code-row"><code></code><button class="copy">КОПИРОВАТЬ</button></div>';c.querySelector('code').textContent=it[2];c.querySelector('.copy').onclick=async e=>{try{await navigator.clipboard.writeText(it[2]);e.currentTarget.textContent='СКОПИРОВАНО ✓';setTimeout(()=>e.currentTarget.textContent='КОПИРОВАТЬ',1300)}catch{e.currentTarget.textContent='НЕ УДАЛОСЬ'}};grid.appendChild(c)});catalog.appendChild(sec);
+});
+function runSearch(){const q=search.value.trim().toLowerCase();results.innerHTML='';if(!q){results.classList.remove('show');document.querySelectorAll('.category,.block').forEach(x=>x.style.display='');return}
+ document.querySelectorAll('.category').forEach(sec=>{let visible=0;sec.querySelectorAll('.command').forEach(c=>{const yes=c.dataset.search.includes(q);c.style.display=yes?'':'none';if(yes)visible++});sec.style.display=visible?'':'none'});
+ document.querySelectorAll('.block').forEach((b,i)=>{const s=sections[i];b.style.display=(s.n.includes(q)||s.name.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q))?'':'none'});
+ const hits=[];sections.forEach(s=>s.items.forEach(it=>{if((s.n+' '+s.name+' '+it.join(' ')).toLowerCase().includes(q))hits.push({s,it})}));
+ results.classList.add('show');const h=document.createElement('h3');h.textContent='Результаты поиска: '+hits.length;results.appendChild(h);
+ if(!hits.length){const p=document.createElement('div');p.className='empty';p.style.display='block';p.textContent='Ничего не найдено. Попробуй другое название или номер блока.';results.appendChild(p)}
+ hits.slice(0,12).forEach(({s,it})=>{const r=document.createElement('div');r.className='result-item';const a=document.createElement('span');a.textContent=it[0];const d=document.createElement('small');d.textContent='Блок '+s.n+' · '+s.name;r.append(a,d);r.onclick=()=>{document.getElementById('section-'+s.n).scrollIntoView({behavior:'smooth'});search.value='';runSearch()};results.appendChild(r)});
+}
+search.addEventListener('input',runSearch);
+</script>
+</body></html>
